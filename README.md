@@ -1,27 +1,71 @@
 # comm-nego-linter
 
-> **Zero-Dependency Negotiation Prep Linter, Rhetorical Tone Analyzer, Giles Communication Accommodation Theory (CAT) Scorer, Stance Dissonance Detector, and Ethos/Pathos/Logos Influence Brief Compiler.**
+[![CI](https://github.com/skupriienko/comm-nego-linter/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/comm-nego-linter/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
+![Safe Rust](https://img.shields.io/badge/rust-forbid(unsafe__code)-orange.svg)
+![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
+![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-purple.svg)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green.svg)
+[![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-teal.svg)](https://skupriienko.github.io/#ai-lab)
 
-- **Version:** `1.0.0` · **License:** `Apache-2.0` + [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) (Community Seed Free `<200` employees; `$79/mo` Pro / `$149/mo` Team & Enterprise)
-- **Runtime Dependencies:** `0` (`Python >=3.10` stdlib + `#![forbid(unsafe_code)]` Pure Safe Rust worker `comm-nego-worker`)
-- **MCP Protocol:** `2026-07-28` (`comm-nego-linter-mcp`, 8 tools, 4 MiB stdin guard)
+> Zero-dependency negotiation preparation linter, rhetorical tone analyzer, Giles Communication Accommodation Theory scorer, stance dissonance detector, and Ethos/Pathos/Logos brief compiler with Pure Safe Rust core.
 
-## Quickstart
+## Why It Exists
+
+High-stakes negotiations and executive communications fail when BATNA/ZOPA prep is incomplete, passive-aggressive phrasing triggers defensiveness, or rhetorical stance drifts mid-message. `comm-nego-linter` lints negotiation prep, scores tone and linguistic accommodation, detects stance dissonance, and compiles Ethos/Pathos/Logos influence briefs.
+
+## First-Principles Architecture
+
+- **`engine.py`**:
+  - `lint_negotiation_prep` — Validates BATNA, ZOPA, reservation price, and concession-ladder completeness.
+  - `lint_rhetorical_tone` — Flags aggressive, passive-aggressive, or hedging anti-patterns.
+  - `score_communication_accommodation` — Giles Communication Accommodation Theory (CAT) convergence/divergence scorer.
+  - `detect_stance_dissonance` — Detects contradictory commitments or tone shifts within a draft.
+  - `compile_influence_brief` & `audit_text` — Compiles structured Ethos/Pathos/Logos briefs and runs full text audits.
+- **`rust_core/` & `rust/`**: `#![forbid(unsafe_code)]` Pure Safe Rust worker (`comm-nego-worker`) with pure-Python fallback parity.
+- **`cli.py` & `mcp_server.py`**: 9 CLI subcommands (`lint-prep`, `lint-tone`, `accommodation`, `stance`, `compile-brief`, `audit-text`, `verify-license`, `benchmark`, `mcp`) and 8 MCP tools.
+
+## Installation
 
 ```bash
-pip install -e .
+pip install "git+https://github.com/skupriienko/comm-nego-linter.git"
+
+# Optional: build the Pure Safe Rust worker core
+cargo build --release --manifest-path rust/Cargo.toml
+```
+
+## CLI Quickstart
+
+```bash
 comm-nego-linter lint-tone --text "Per my last email, this is unacceptable."
+comm-nego-linter audit-text --text "We propose a phased rollout with shared milestones."
 comm-nego-linter benchmark --iterations 200
 ```
 
-## CLI Subcommands (9)
+## Python API Quickstart
 
-- `lint-prep <prep.json>` — Validate BATNA, reservation price, target anchor, concession reciprocity, and weak hedging modals
-- `lint-tone <file_or_text>` — Detect passive aggression, ambiguity, and escalation triggers
-- `accommodation <turns.json>` — Giles CAT lexical Jaccard, sentence-length ratio, and question-rate convergence
-- `stance <statements.json>` — Detect internal stance & commitment dissonance across statements
-- `compile-brief <brief.json>` — Compile and score an Aristotelian Ethos/Pathos/Logos influence brief
-- `audit-text <file>` — Run full tone, stance, and hedging audit on a text file
-- `verify-license` — Community Seed or HMAC-SHA256 commercial token check
-- `benchmark` — Python fallback vs Pure Safe Rust worker latency comparison
-- `mcp` — Stdio JSON-RPC 2.0 MCP server (`2026-07-28`)
+```python
+from comm_nego_linter import audit_text, lint_rhetorical_tone
+
+tone = lint_rhetorical_tone("Per my last email, this is unacceptable.")
+audit = audit_text("We propose a phased rollout with shared milestones.")
+```
+
+## MCP Server Configuration
+
+Add `comm-nego-linter-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP client:
+
+```json
+{
+  "mcpServers": {
+    "comm-nego-linter": {
+      "command": "comm-nego-linter-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+## License
+
+Licensed under **Apache-2.0** for open-source and **Community Seed** use (free for organizations with `<200` employees and `<$10M` annual revenue). See [`LICENSE`](LICENSE) and [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) for commercial SLA and enterprise licensing terms.

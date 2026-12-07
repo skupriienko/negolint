@@ -1,0 +1,17 @@
+[package]
+name = "comm_nego_core"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Pure Safe Rust core for negotiation prep linting, rhetorical tone detection, Giles CAT accommodation scoring, stance dissonance, and Ethos/Pathos/Logos influence brief compilation."
+
+[lib]
+name = "comm_nego_core"
+path = "src/lib.rs"
+crate-type = ["rlib"]
+
+[[bin]]
+name = "comm-nego-worker"
+path = "src/main.rs"
+
+[dependencies]

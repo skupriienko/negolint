@@ -1,17 +1,17 @@
-"""Fuzz tests for comm-nego-linter."""
+"""Fuzz tests for negolint."""
 from __future__ import annotations
 
 import io
 import json
 
-from comm_nego_linter import (
+from negolint import (
     compile_influence_brief,
     detect_stance_dissonance,
     lint_negotiation_prep,
     lint_rhetorical_tone,
     score_accommodation_convergence,
 )
-from comm_nego_linter.mcp_server import MAX_STDIN_LINE_BYTES, handle_rpc_request, run_stdio_server
+from negolint.mcp_server import MAX_STDIN_LINE_BYTES, handle_rpc_request, run_stdio_server
 
 
 def test_fuzz_empty_and_malformed_inputs() -> None:

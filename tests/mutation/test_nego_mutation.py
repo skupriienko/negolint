@@ -1,7 +1,7 @@
-"""Deterministic mutation tests for comm-nego-linter."""
+"""Deterministic mutation tests for negolint."""
 from __future__ import annotations
 
-from comm_nego_linter import (
+from negolint import (
     compile_influence_brief,
     detect_stance_dissonance,
     lint_negotiation_prep,

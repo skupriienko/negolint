@@ -1,4 +1,4 @@
-"""Public high-level API for comm-nego-linter."""
+"""Public high-level API for negolint."""
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence

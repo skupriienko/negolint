@@ -1,4 +1,4 @@
-"""Integration tests for comm-nego-linter CLI and MCP server."""
+"""Integration tests for negolint CLI and MCP server."""
 from __future__ import annotations
 
 import json
@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from comm_nego_linter.cli import main as cli_main
-from comm_nego_linter.mcp_server import PROTOCOL_VERSION, TOOLS, handle_rpc_request
+from negolint.cli import main as cli_main
+from negolint.mcp_server import PROTOCOL_VERSION, TOOLS, handle_rpc_request
 
 
 def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

@@ -1,4 +1,4 @@
-"""Pure-Python fallback parity engine for comm-nego-linter."""
+"""Pure-Python fallback parity engine for negolint."""
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence

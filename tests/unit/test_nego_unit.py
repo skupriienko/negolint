@@ -1,9 +1,9 @@
-"""Unit and Rust/Python parity tests for comm-nego-linter."""
+"""Unit and Rust/Python parity tests for negolint."""
 from __future__ import annotations
 
 import pytest
 
-from comm_nego_linter import (
+from negolint import (
     audit_text,
     compile_influence_brief,
     detect_stance_dissonance,

@@ -1,71 +1,71 @@
-# comm-nego-linter
+# negolint
 
-[![CI](https://github.com/skupriienko/comm-nego-linter/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/comm-nego-linter/actions/workflows/ci.yml)
-![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)
-![Safe Rust](https://img.shields.io/badge/rust-forbid(unsafe__code)-orange.svg)
-![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
-![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-purple.svg)
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-green.svg)
-[![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-teal.svg)](https://skupriienko.github.io/#ai-lab)
+[![CI](https://github.com/skupriienko/negolint/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/negolint/actions/workflows/ci.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) ![Rust Core](https://img.shields.io/badge/rust-pure%20safe%20core-orange.svg)
 
-> Zero-dependency negotiation preparation linter, rhetorical tone analyzer, Giles Communication Accommodation Theory scorer, stance dissonance detector, and Ethos/Pathos/Logos brief compiler with Pure Safe Rust core.
+Catch weak BATNA framing, rhetorical tone drift, and stance dissonance in high-stakes proposals before you hit send — zero-dependency Python with a Pure Safe Rust core.
 
 ## Why It Exists
 
-High-stakes negotiations and executive communications fail when BATNA/ZOPA prep is incomplete, passive-aggressive phrasing triggers defensiveness, or rhetorical stance drifts mid-message. `comm-nego-linter` lints negotiation prep, scores tone and linguistic accommodation, detects stance dissonance, and compiles Ethos/Pathos/Logos influence briefs.
-
-## First-Principles Architecture
-
-- **`engine.py`**:
-  - `lint_negotiation_prep` — Validates BATNA, ZOPA, reservation price, and concession-ladder completeness.
-  - `lint_rhetorical_tone` — Flags aggressive, passive-aggressive, or hedging anti-patterns.
-  - `score_communication_accommodation` — Giles Communication Accommodation Theory (CAT) convergence/divergence scorer.
-  - `detect_stance_dissonance` — Detects contradictory commitments or tone shifts within a draft.
-  - `compile_influence_brief` & `audit_text` — Compiles structured Ethos/Pathos/Logos briefs and runs full text audits.
-- **`rust_core/` & `rust/`**: `#![forbid(unsafe_code)]` Pure Safe Rust worker (`comm-nego-worker`) with pure-Python fallback parity.
-- **`cli.py` & `mcp_server.py`**: 9 CLI subcommands (`lint-prep`, `lint-tone`, `accommodation`, `stance`, `compile-brief`, `audit-text`, `verify-license`, `benchmark`, `mcp`) and 8 MCP tools.
+High-stakes negotiations and executive proposals fail quietly when drafts leak hedging language, asymmetric concessions, passive-aggressive phrasing, or contradictory commitments across threads. `negolint` lints preparation briefs, scores conversational convergence, and compiles Ethos/Pathos/Logos structures locally with zero external API calls.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/comm-nego-linter.git"
+pip install "git+https://github.com/skupriienko/negolint.git"
 
-# Optional: build the Pure Safe Rust worker core
-cargo build --release --manifest-path rust/Cargo.toml
+# Optional Pure Safe Rust worker build (falls back to exact-parity pure Python automatically)
+cargo build --manifest-path rust/Cargo.toml --release
 ```
 
-## CLI Quickstart
+## Quickstart
+
+### CLI
 
 ```bash
-comm-nego-linter lint-tone --text "Per my last email, this is unacceptable."
-comm-nego-linter audit-text --text "We propose a phased rollout with shared milestones."
-comm-nego-linter benchmark --iterations 200
+negolint --help
+negolint benchmark
 ```
 
-## Python API Quickstart
+Legacy alias `comm-nego-linter` is also installed.
+
+### Python API
 
 ```python
-from comm_nego_linter import audit_text, lint_rhetorical_tone
+from negolint import lint_rhetorical_tone
 
-tone = lint_rhetorical_tone("Per my last email, this is unacceptable.")
-audit = audit_text("We propose a phased rollout with shared milestones.")
+res = lint_rhetorical_tone("Per my last email, we need this ASAP.")
+print(res)
 ```
 
-## MCP Server Configuration
+See [examples/quickstart.py](examples/quickstart.py) for a full runnable example.
 
-Add `comm-nego-linter-mcp` (`protocolVersion: 2026-07-28`) to any stdio-compatible MCP client:
+### MCP Server (Stdio JSON-RPC 2.0)
 
 ```json
 {
   "mcpServers": {
-    "comm-nego-linter": {
-      "command": "comm-nego-linter-mcp",
+    "negolint": {
+      "command": "negolint-mcp",
       "args": []
     }
   }
 }
 ```
 
+## Technical Architecture & Specialist Reference
+
+- **`engine.py` & `rust_core/` (`comm_nego_core`)**: Negotiation prep linter, rhetorical tone detector, Giles Communication Accommodation Theory (CAT) convergence scorer, stance dissonance detector, and Ethos/Pathos/Logos brief compiler. Runs in Pure Safe Rust (`#![forbid(unsafe_code)]`) with exact pure-Python fallback parity.
+- **`cli.py` & `mcp_server.py`**: Deterministic CLI and stdio JSON-RPC 2.0 MCP server (`2026-07-28`) with zero external network calls.
+
+## When NOT to Use
+
+- Do not use `negolint` as a substitute for legal contract review or binding compliance sign-off.
+- Do not treat lexical convergence scores as ground-truth sentiment in non-English or heavily code-switched transcripts.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/
+
 ## License
 
-Licensed under **Apache-2.0** for open-source and **Community Seed** use (free for organizations with `<200` employees and `<$10M` annual revenue). See [`LICENSE`](LICENSE) and [`LICENSE-COMMERCIAL.md`](LICENSE-COMMERCIAL.md) for commercial SLA and enterprise licensing terms.
+Dual-licensed under **Apache-2.0** for open-source and **Community Seed** usage (`< 200` employees and `< $10M` annual revenue), and a commercial license for larger organizations. See [LICENSE](LICENSE) and [LICENSE-COMMERCIAL.md](LICENSE-COMMERCIAL.md) for details.

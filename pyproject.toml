@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "comm-nego-linter"
-version = "1.0.0"
-description = "Zero-dependency negotiation preparation linter, rhetorical tone detector, Giles Communication Accommodation Theory scorer, stance dissonance detector, and Ethos/Pathos/Logos influence brief compiler with Pure Safe Rust core, CLI, and MCP server."
+name = "negolint"
+version = "1.0.1"
+description = "Catch weak BATNA framing, rhetorical tone drift, and stance dissonance in high-stakes proposals before you hit send — zero-dependency Python + Pure Safe Rust."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -40,14 +40,16 @@ dev = [
 ]
 
 [project.scripts]
-comm-nego-linter = "comm_nego_linter.cli:main"
-comm-nego-linter-mcp = "comm_nego_linter.mcp_server:main"
+negolint = "negolint.cli:main"
+negolint-mcp = "negolint.mcp_server:main"
+comm-nego-linter = "negolint.cli:main"
+comm-nego-linter-mcp = "negolint.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-comm_nego_linter = ["py.typed"]
+negolint = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -67,6 +69,6 @@ ignore_missing_imports = true
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/comm-nego-linter"
+Repository = "https://github.com/skupriienko/negolint"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/comm-nego-linter/issues"
+Issues = "https://github.com/skupriienko/negolint/issues"

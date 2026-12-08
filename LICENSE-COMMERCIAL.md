@@ -1,6 +1,6 @@
 # Commercial License & Community Grant (`LICENSE-COMMERCIAL.md`)
 
-**Copyright (c) 2026 Serhii Kupriienko (`comm-nego-linter`). All rights reserved.**
+**Copyright (c) 2026 Serhii Kupriienko (`negolint`). All rights reserved.**
 
 This repository operates under an **Open-Core Dual-Contour Model** combining an open-source core (**`Apache-2.0`**, [`LICENSE`](LICENSE)) with a commercial **Common Paper Software License Agreement (Version 1.0)** Cover Page (`$79.00-$149.00/mo` Pro / Team & Enterprise tiers).
 
@@ -9,7 +9,7 @@ This repository operates under an **Open-Core Dual-Contour Model** combining an 
 ## 1. Permanently Open-Source Core (`Apache-2.0`)
 
 The following core components remain permanently free and open-source under the **Apache License, Version 2.0** ([`LICENSE`](LICENSE)):
-- Local CLI commands (`comm-nego-linter lint-prep`, `lint-tone`, `accommodation`, `stance`, `compile-brief`, `audit-text`, `verify-license`, `benchmark`)
+- Local CLI commands (`negolint lint-prep`, `lint-tone`, `accommodation`, `stance`, `compile-brief`, `audit-text`, `verify-license`, `benchmark`)
 - Pure Safe Rust core (`rust/src/lib.rs`, `comm-nego-worker`) and Python fallback parity engines
 
 ---

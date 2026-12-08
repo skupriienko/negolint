@@ -1,4 +1,4 @@
-"""Command-line interface for comm-nego-linter (9 subcommands)."""
+"""Command-line interface for negolint (9 subcommands)."""
 from __future__ import annotations
 
 import argparse
@@ -32,7 +32,7 @@ def _emit(data: Any, *, as_json: bool = True) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="comm-nego-linter",
+        prog="negolint",
         description="Negotiation preparation, rhetorical tone, Giles CAT, stance dissonance, and Ethos/Pathos/Logos linter.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

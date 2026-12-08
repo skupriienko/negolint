@@ -2,11 +2,11 @@
 
 ## Reporting a Vulnerability
 
-We take the security of `comm-nego-linter` seriously. If you discover a security vulnerability, please **do not** open a public GitHub issue.
+We take the security of `negolint` seriously. If you discover a security vulnerability, please **do not** open a public GitHub issue.
 
 Instead, please report it privately via **GitHub Security Advisories**:
 
-- Report URL: `https://github.com/skupriienko/comm-nego-linter/security/advisories/new`
+- Report URL: `https://github.com/skupriienko/negolint/security/advisories/new`
 
 Please include:
 - A clear description of the vulnerability and its potential impact.

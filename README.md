@@ -1,6 +1,6 @@
 # negolint
 
-[![CI](https://github.com/skupriienko/negolint/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/negolint/actions/workflows/ci.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) ![Rust Core](https://img.shields.io/badge/rust-pure%20safe%20core-orange.svg)
+![Version](https://img.shields.io/badge/version-1.0.1-blue.svg) [![CI](https://github.com/skupriienko/negolint/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/negolint/actions/workflows/ci.yml) ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) ![Rust Core](https://img.shields.io/badge/rust-pure%20safe%20core-orange.svg)
 
 Catch weak BATNA framing, rhetorical tone drift, and stance dissonance in high-stakes proposals before you hit send — zero-dependency Python with a Pure Safe Rust core.
 

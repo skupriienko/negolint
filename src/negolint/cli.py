@@ -1,4 +1,5 @@
 """Command-line interface for negolint (9 subcommands)."""
+
 from __future__ import annotations
 
 import argparse
@@ -37,11 +38,15 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_prep = sub.add_parser("lint-prep", help="Validate BATNA, reservation price, anchor, reciprocity, and weak modals")
+    p_prep = sub.add_parser(
+        "lint-prep", help="Validate BATNA, reservation price, anchor, reciprocity, and weak modals"
+    )
     p_prep.add_argument("input_json", type=Path)
     p_prep.add_argument("--json", action="store_true")
 
-    p_tone = sub.add_parser("lint-tone", help="Detect passive aggression, ambiguity, and escalation triggers")
+    p_tone = sub.add_parser(
+        "lint-tone", help="Detect passive aggression, ambiguity, and escalation triggers"
+    )
     p_tone.add_argument("target", nargs="?", default=None, help="Path to text file")
     p_tone.add_argument("--text", default=None, help="Inline text to analyze")
     p_tone.add_argument("--json", action="store_true")
@@ -50,11 +55,15 @@ def main(argv: list[str] | None = None) -> int:
     p_acc.add_argument("input_json", type=Path)
     p_acc.add_argument("--json", action="store_true")
 
-    p_stance = sub.add_parser("stance", help="Detect stance and commitment dissonance across statements")
+    p_stance = sub.add_parser(
+        "stance", help="Detect stance and commitment dissonance across statements"
+    )
     p_stance.add_argument("input_json", type=Path)
     p_stance.add_argument("--json", action="store_true")
 
-    p_brief = sub.add_parser("compile-brief", help="Compile and score an Ethos/Pathos/Logos influence brief")
+    p_brief = sub.add_parser(
+        "compile-brief", help="Compile and score an Ethos/Pathos/Logos influence brief"
+    )
     p_brief.add_argument("input_json", type=Path)
     p_brief.add_argument("--json", action="store_true")
 
@@ -62,7 +71,9 @@ def main(argv: list[str] | None = None) -> int:
     p_audit.add_argument("input_file", type=Path)
     p_audit.add_argument("--json", action="store_true")
 
-    p_lic = sub.add_parser("verify-license", help="Verify Community Seed or Commercial license token")
+    p_lic = sub.add_parser(
+        "verify-license", help="Verify Community Seed or Commercial license token"
+    )
     p_lic.add_argument("--token", default=None)
     p_lic.add_argument("--json", action="store_true")
 

@@ -1,4 +1,5 @@
 """Runnable quickstart for negolint."""
+
 from __future__ import annotations
 
 from negolint import (
@@ -20,7 +21,9 @@ def main() -> None:
     prep_res = lint_negotiation_prep(prep)
     print("Prep keys:", sorted(prep_res.keys()))
 
-    tone = lint_rhetorical_tone("Per my last email, this delay is unacceptable and we need it ASAP.")
+    tone = lint_rhetorical_tone(
+        "Per my last email, this delay is unacceptable and we need it ASAP."
+    )
     print("Tone keys:", sorted(tone.keys()))
 
     conv = score_accommodation_convergence(

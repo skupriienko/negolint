@@ -1,4 +1,5 @@
 """Pure-Python fallback parity engine for negolint."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
@@ -191,11 +192,13 @@ def lint_negotiation_prep(prep: Mapping[str, Any]) -> dict[str, Any]:
 
     if not has_batna:
         score -= 30.0
-        findings.append({
-            "code": "MISSING_BATNA",
-            "severity": "error",
-            "message": "BATNA is missing or empty; define a concrete walk-away alternative before negotiating.",
-        })
+        findings.append(
+            {
+                "code": "MISSING_BATNA",
+                "severity": "error",
+                "message": "BATNA is missing or empty; define a concrete walk-away alternative before negotiating.",
+            }
+        )
 
     reservation = _as_float(prep.get("reservation_price"))
     anchor = _as_float(prep.get("target_anchor"))
@@ -204,34 +207,42 @@ def lint_negotiation_prep(prep: Mapping[str, Any]) -> dict[str, Any]:
 
     if reservation is None:
         score -= 25.0
-        findings.append({
-            "code": "MISSING_RESERVATION_PRICE",
-            "severity": "error",
-            "message": "Reservation price is missing; set a numeric walk-away threshold.",
-        })
+        findings.append(
+            {
+                "code": "MISSING_RESERVATION_PRICE",
+                "severity": "error",
+                "message": "Reservation price is missing; set a numeric walk-away threshold.",
+            }
+        )
     if anchor is None:
         score -= 20.0
-        findings.append({
-            "code": "MISSING_TARGET_ANCHOR",
-            "severity": "error",
-            "message": "Target anchor is missing; set an opening/target numeric anchor.",
-        })
+        findings.append(
+            {
+                "code": "MISSING_TARGET_ANCHOR",
+                "severity": "error",
+                "message": "Target anchor is missing; set an opening/target numeric anchor.",
+            }
+        )
     if reservation is not None and anchor is not None:
         if role == "buyer":
             if anchor > reservation:
                 score -= 25.0
-                findings.append({
-                    "code": "ANCHOR_RESERVATION_INVERSION",
-                    "severity": "error",
-                    "message": "Buyer target_anchor exceeds reservation_price; anchor must be <= walk-away maximum.",
-                })
+                findings.append(
+                    {
+                        "code": "ANCHOR_RESERVATION_INVERSION",
+                        "severity": "error",
+                        "message": "Buyer target_anchor exceeds reservation_price; anchor must be <= walk-away maximum.",
+                    }
+                )
         elif anchor < reservation:
             score -= 25.0
-            findings.append({
-                "code": "ANCHOR_RESERVATION_INVERSION",
-                "severity": "error",
-                "message": "Seller target_anchor is below reservation_price; anchor must be >= walk-away minimum.",
-            })
+            findings.append(
+                {
+                    "code": "ANCHOR_RESERVATION_INVERSION",
+                    "severity": "error",
+                    "message": "Seller target_anchor is below reservation_price; anchor must be >= walk-away minimum.",
+                }
+            )
 
     our_concessions = 0.0
     their_concessions = 0.0
@@ -253,7 +264,9 @@ def lint_negotiation_prep(prep: Mapping[str, Any]) -> dict[str, Any]:
                 else:
                     our_concessions += delta
                     unreciprocated_streak += 1
-                    max_unreciprocated_streak = max(max_unreciprocated_streak, unreciprocated_streak)
+                    max_unreciprocated_streak = max(
+                        max_unreciprocated_streak, unreciprocated_streak
+                    )
             else:
                 num = _as_float(item)
                 if num is not None:
@@ -271,18 +284,22 @@ def lint_negotiation_prep(prep: Mapping[str, Any]) -> dict[str, Any]:
 
     if max_unreciprocated_streak >= 2 or (our_concessions > 0.0 and reciprocity_ratio < 0.5):
         score -= 15.0
-        findings.append({
-            "code": "CONCESSION_ASYMMETRY",
-            "severity": "warning",
-            "message": "Concessions are unreciprocated or asymmetric; require a counterparty trade before conceding again.",
-        })
+        findings.append(
+            {
+                "code": "CONCESSION_ASYMMETRY",
+                "severity": "warning",
+                "message": "Concessions are unreciprocated or asymmetric; require a counterparty trade before conceding again.",
+            }
+        )
     if non_diminishing:
         score -= 10.0
-        findings.append({
-            "code": "NON_DIMINISHING_CONCESSIONS",
-            "severity": "warning",
-            "message": "Concession steps are increasing rather than diminishing; taper concession sizes.",
-        })
+        findings.append(
+            {
+                "code": "NON_DIMINISHING_CONCESSIONS",
+                "severity": "warning",
+                "message": "Concession steps are increasing rather than diminishing; taper concession sizes.",
+            }
+        )
 
     draft_raw = prep.get("draft_text")
     draft_lower = draft_raw.lower() if isinstance(draft_raw, str) else ""
@@ -290,11 +307,13 @@ def lint_negotiation_prep(prep: Mapping[str, Any]) -> dict[str, Any]:
     if weak_modals_found:
         penalty = min(len(weak_modals_found) * 4.0, 20.0)
         score -= penalty
-        findings.append({
-            "code": "WEAK_HEDGING_MODALS",
-            "severity": "warning",
-            "message": "Draft text contains weak hedging modals that erode anchoring authority.",
-        })
+        findings.append(
+            {
+                "code": "WEAK_HEDGING_MODALS",
+                "severity": "warning",
+                "message": "Draft text contains weak hedging modals that erode anchoring authority.",
+            }
+        )
 
     clamped_score = round(_clamp(score, 0.0, 100.0), 2)
     has_error = any(f["severity"] == "error" for f in findings)
@@ -320,27 +339,33 @@ def lint_rhetorical_tone(text: str) -> dict[str, Any]:
     for phrase in PASSIVE_AGGRESSIVE_PHRASES:
         if _contains_word_bounded(lower, phrase):
             pa_hits += 1
-            findings.append({
-                "category": "passive_aggression",
-                "phrase": phrase,
-                "severity": "warning",
-            })
+            findings.append(
+                {
+                    "category": "passive_aggression",
+                    "phrase": phrase,
+                    "severity": "warning",
+                }
+            )
     for phrase in AMBIGUITY_PHRASES:
         if _contains_word_bounded(lower, phrase):
             amb_hits += 1
-            findings.append({
-                "category": "ambiguity",
-                "phrase": phrase,
-                "severity": "info",
-            })
+            findings.append(
+                {
+                    "category": "ambiguity",
+                    "phrase": phrase,
+                    "severity": "info",
+                }
+            )
     for phrase in ESCALATION_TRIGGERS:
         if _contains_word_bounded(lower, phrase):
             esc_hits += 1
-            findings.append({
-                "category": "escalation_trigger",
-                "phrase": phrase,
-                "severity": "error",
-            })
+            findings.append(
+                {
+                    "category": "escalation_trigger",
+                    "phrase": phrase,
+                    "severity": "error",
+                }
+            )
 
     raw_risk = (pa_hits * 18.0) + (amb_hits * 8.0) + (esc_hits * 25.0)
     risk_score = round(_clamp(raw_risk, 0.0, 100.0), 2)
@@ -438,19 +463,23 @@ def detect_stance_dissonance(statements: Sequence[str]) -> dict[str, Any]:
 
     contradictions: list[dict[str, Any]] = []
     if commit_indices and hedge_indices:
-        contradictions.append({
-            "type": "commitment_vs_hedging",
-            "statement_a_idx": commit_indices[0],
-            "statement_b_idx": hedge_indices[0],
-            "detail": "Absolute commitment markers co-occur with hedging/withdrawal markers.",
-        })
+        contradictions.append(
+            {
+                "type": "commitment_vs_hedging",
+                "statement_a_idx": commit_indices[0],
+                "statement_b_idx": hedge_indices[0],
+                "detail": "Absolute commitment markers co-occur with hedging/withdrawal markers.",
+            }
+        )
     if coop_indices and adv_indices:
-        contradictions.append({
-            "type": "cooperative_vs_adversarial",
-            "statement_a_idx": coop_indices[0],
-            "statement_b_idx": adv_indices[0],
-            "detail": "Cooperative agreement stance co-occurs with adversarial rejection markers.",
-        })
+        contradictions.append(
+            {
+                "type": "cooperative_vs_adversarial",
+                "statement_a_idx": coop_indices[0],
+                "statement_b_idx": adv_indices[0],
+                "detail": "Cooperative agreement stance co-occurs with adversarial rejection markers.",
+            }
+        )
 
     total_stance_hits = len(commit_indices) + len(hedge_indices)
     commitment_ratio = 0.5 if total_stance_hits == 0 else (len(commit_indices) / total_stance_hits)
@@ -485,7 +514,9 @@ def _score_pillar(points: Sequence[str], keywords: tuple[str, ...], check_digits
 
 def compile_influence_brief(brief: Mapping[str, Any]) -> dict[str, Any]:
     aud_raw = brief.get("audience")
-    audience = aud_raw.strip() if isinstance(aud_raw, str) and aud_raw.strip() else "Executive Stakeholder"
+    audience = (
+        aud_raw.strip() if isinstance(aud_raw, str) and aud_raw.strip() else "Executive Stakeholder"
+    )
     obj_raw = brief.get("objective")
     objective = obj_raw.strip() if isinstance(obj_raw, str) else ""
     cta_raw = brief.get("call_to_action")

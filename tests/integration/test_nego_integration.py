@@ -1,4 +1,5 @@
 """Integration tests for negolint CLI and MCP server."""
+
 from __future__ import annotations
 
 import json
@@ -24,27 +25,36 @@ def test_cli_all_subcommands(tmp_path: Path, capsys: pytest.CaptureFixture[str])
 
     acc_file = tmp_path / "acc.json"
     acc_file.write_text(
-        json.dumps({"speaker_a_turns": ["Can we ship Friday?"], "speaker_b_turns": ["Yes, we can ship Friday."]}),
+        json.dumps(
+            {
+                "speaker_a_turns": ["Can we ship Friday?"],
+                "speaker_b_turns": ["Yes, we can ship Friday."],
+            }
+        ),
         encoding="utf-8",
     )
     assert cli_main(["accommodation", str(acc_file)]) == 0
     assert json.loads(capsys.readouterr().out)["convergence_score_0_100"] > 0
 
     stance_file = tmp_path / "stance.json"
-    stance_file.write_text(json.dumps({"statements": ["We agree.", "We reject."]}), encoding="utf-8")
+    stance_file.write_text(
+        json.dumps({"statements": ["We agree.", "We reject."]}), encoding="utf-8"
+    )
     assert cli_main(["stance", str(stance_file)]) == 0
     assert json.loads(capsys.readouterr().out)["dissonance_detected"] is True
 
     brief_file = tmp_path / "brief.json"
     brief_file.write_text(
-        json.dumps({
-            "audience": "Board",
-            "objective": "Approve budget",
-            "ethos_points": ["Audited track record"],
-            "pathos_points": ["Protects customer trust"],
-            "logos_points": ["Saves 25% cost"],
-            "call_to_action": "Approve today",
-        }),
+        json.dumps(
+            {
+                "audience": "Board",
+                "objective": "Approve budget",
+                "ethos_points": ["Audited track record"],
+                "pathos_points": ["Protects customer trust"],
+                "logos_points": ["Saves 25% cost"],
+                "call_to_action": "Approve today",
+            }
+        ),
         encoding="utf-8",
     )
     assert cli_main(["compile-brief", str(brief_file)]) == 0
@@ -73,12 +83,14 @@ def test_mcp_protocol_and_tools() -> None:
     assert len(listed["result"]["tools"]) == 8
     assert len(TOOLS) == 8
 
-    call_res = handle_rpc_request({
-        "jsonrpc": "2.0",
-        "id": 3,
-        "method": "tools/call",
-        "params": {"name": "nego_lint_tone", "arguments": {"text": "This is unacceptable."}},
-    })
+    call_res = handle_rpc_request(
+        {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {"name": "nego_lint_tone", "arguments": {"text": "This is unacceptable."}},
+        }
+    )
     assert call_res is not None
     assert call_res["result"]["isError"] is False
     payload = json.loads(call_res["result"]["content"][0]["text"])

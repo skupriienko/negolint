@@ -1,4 +1,5 @@
 """Zero-dependency Stdio JSON-RPC 2.0 MCP Server (protocolVersion 2026-07-28) for negolint."""
+
 from __future__ import annotations
 
 import json
@@ -25,12 +26,20 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "nego_lint_prep",
         "description": "Validate BATNA, reservation price, target anchor, concession reciprocity, and weak hedging modals.",
-        "inputSchema": {"type": "object", "required": ["prep"], "properties": {"prep": {"type": "object"}}},
+        "inputSchema": {
+            "type": "object",
+            "required": ["prep"],
+            "properties": {"prep": {"type": "object"}},
+        },
     },
     {
         "name": "nego_lint_tone",
         "description": "Detect passive aggression, ambiguity, and escalation triggers in negotiation text.",
-        "inputSchema": {"type": "object", "required": ["text"], "properties": {"text": {"type": "string"}}},
+        "inputSchema": {
+            "type": "object",
+            "required": ["text"],
+            "properties": {"text": {"type": "string"}},
+        },
     },
     {
         "name": "nego_score_accommodation",
@@ -38,23 +47,38 @@ TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "required": ["speaker_a_turns", "speaker_b_turns"],
-            "properties": {"speaker_a_turns": {"type": "array"}, "speaker_b_turns": {"type": "array"}},
+            "properties": {
+                "speaker_a_turns": {"type": "array"},
+                "speaker_b_turns": {"type": "array"},
+            },
         },
     },
     {
         "name": "nego_detect_stance_dissonance",
         "description": "Detect internal stance and commitment dissonance across statements.",
-        "inputSchema": {"type": "object", "required": ["statements"], "properties": {"statements": {"type": "array"}}},
+        "inputSchema": {
+            "type": "object",
+            "required": ["statements"],
+            "properties": {"statements": {"type": "array"}},
+        },
     },
     {
         "name": "nego_compile_influence_brief",
         "description": "Compile and score an Aristotelian Ethos/Pathos/Logos influence brief.",
-        "inputSchema": {"type": "object", "required": ["brief"], "properties": {"brief": {"type": "object"}}},
+        "inputSchema": {
+            "type": "object",
+            "required": ["brief"],
+            "properties": {"brief": {"type": "object"}},
+        },
     },
     {
         "name": "nego_audit_text",
         "description": "Run combined rhetorical tone and stance dissonance audit on text.",
-        "inputSchema": {"type": "object", "required": ["text"], "properties": {"text": {"type": "string"}}},
+        "inputSchema": {
+            "type": "object",
+            "required": ["text"],
+            "properties": {"text": {"type": "string"}},
+        },
     },
     {
         "name": "nego_verify_license",
@@ -117,15 +141,25 @@ def handle_rpc_request(req: dict[str, Any]) -> dict[str, Any] | None:
             return {
                 "jsonrpc": "2.0",
                 "id": req_id,
-                "result": {"content": [{"type": "text", "text": json.dumps(payload)}], "isError": False},
+                "result": {
+                    "content": [{"type": "text", "text": json.dumps(payload)}],
+                    "isError": False,
+                },
             }
         except (KeyError, TypeError, ValueError, OSError) as exc:
             return {
                 "jsonrpc": "2.0",
                 "id": req_id,
-                "result": {"content": [{"type": "text", "text": json.dumps({"error": str(exc)})}], "isError": True},
+                "result": {
+                    "content": [{"type": "text", "text": json.dumps({"error": str(exc)})}],
+                    "isError": True,
+                },
             }
-    return {"jsonrpc": "2.0", "id": req_id, "error": {"code": -32601, "message": f"Method not found: {method}"}}
+    return {
+        "jsonrpc": "2.0",
+        "id": req_id,
+        "error": {"code": -32601, "message": f"Method not found: {method}"},
+    }
 
 
 def run_stdio_server(stdin: TextIO | None = None, stdout: TextIO | None = None) -> None:
@@ -146,7 +180,11 @@ def run_stdio_server(stdin: TextIO | None = None, stdout: TextIO | None = None) 
                 req = json.loads(raw)
                 resp = handle_rpc_request(req)
             except json.JSONDecodeError as exc:
-                resp = {"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": str(exc)}}
+                resp = {
+                    "jsonrpc": "2.0",
+                    "id": None,
+                    "error": {"code": -32700, "message": str(exc)},
+                }
         if resp is not None:
             out_stream.write(json.dumps(resp) + "\n")
             out_stream.flush()

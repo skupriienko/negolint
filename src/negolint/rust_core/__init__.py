@@ -1,4 +1,5 @@
 """Rust-first dispatch layer with exact pure-Python fallback parity."""
+
 from __future__ import annotations
 
 import time
@@ -59,13 +60,17 @@ def score_accommodation_convergence_raw(
     return res if res is not None else fallback.score_accommodation_convergence(norm_a, norm_b)
 
 
-def detect_stance_dissonance_raw(statements: Sequence[str], *, backend: str = "auto") -> dict[str, Any]:
+def detect_stance_dissonance_raw(
+    statements: Sequence[str], *, backend: str = "auto"
+) -> dict[str, Any]:
     norm = [str(s) for s in statements]
     res = _dispatch("detect_stance_dissonance", {"statements": norm}, backend)
     return res if res is not None else fallback.detect_stance_dissonance(norm)
 
 
-def compile_influence_brief_raw(brief: Mapping[str, Any], *, backend: str = "auto") -> dict[str, Any]:
+def compile_influence_brief_raw(
+    brief: Mapping[str, Any], *, backend: str = "auto"
+) -> dict[str, Any]:
     norm = dict(brief)
     res = _dispatch("compile_influence_brief", norm, backend)
     return res if res is not None else fallback.compile_influence_brief(norm)

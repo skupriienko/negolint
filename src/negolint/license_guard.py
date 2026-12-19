@@ -1,4 +1,5 @@
 """Offline and online HMAC-SHA256 commercial license verification for negolint."""
+
 from __future__ import annotations
 
 import hashlib

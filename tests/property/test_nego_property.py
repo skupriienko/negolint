@@ -1,4 +1,5 @@
 """Hypothesis property tests for negolint."""
+
 from __future__ import annotations
 
 from hypothesis import given

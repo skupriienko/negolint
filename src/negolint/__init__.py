@@ -1,4 +1,5 @@
 """negolint: Zero-dependency negotiation prep and rhetorical communication linter."""
+
 from __future__ import annotations
 
 from .engine import (

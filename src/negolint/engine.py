@@ -1,4 +1,5 @@
 """Public high-level API for negolint."""
+
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
@@ -56,7 +57,14 @@ def audit_text(text_or_path: str | Path, *, backend: str = "auto") -> dict[str, 
         lines = [content.strip()]
     stance = detect_stance_dissonance(lines, backend=backend)
     combined_health = round(
-        max(0.0, min(100.0, (tone["tone_health_0_100"] * 0.6) + ((100.0 - stance["dissonance_score_0_100"]) * 0.4))),
+        max(
+            0.0,
+            min(
+                100.0,
+                (tone["tone_health_0_100"] * 0.6)
+                + ((100.0 - stance["dissonance_score_0_100"]) * 0.4),
+            ),
+        ),
         2,
     )
     return {

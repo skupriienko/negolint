@@ -1,4 +1,5 @@
 """Unit and Rust/Python parity tests for negolint."""
+
 from __future__ import annotations
 
 import pytest
@@ -43,9 +44,9 @@ def test_rust_python_parity_all_engines() -> None:
 
     turns_a = ["How do we align on Q3 delivery? Let us review the SLA."]
     turns_b = ["We can align on Q3 delivery today. Does the SLA look good?"]
-    assert _strip_backend(score_accommodation_convergence(turns_a, turns_b, backend="rust")) == _strip_backend(
-        score_accommodation_convergence(turns_a, turns_b, backend="python")
-    )
+    assert _strip_backend(
+        score_accommodation_convergence(turns_a, turns_b, backend="rust")
+    ) == _strip_backend(score_accommodation_convergence(turns_a, turns_b, backend="python"))
 
     stmts = [
         "We are committed and guaranteed to deliver on Friday.",
@@ -100,11 +101,15 @@ def test_lint_negotiation_prep_cases() -> None:
 
 
 def test_lint_rhetorical_tone_and_audit() -> None:
-    clean = lint_rhetorical_tone("Thank you for sending the updated schedule. Let us review at 2 PM.")
+    clean = lint_rhetorical_tone(
+        "Thank you for sending the updated schedule. Let us review at 2 PM."
+    )
     assert clean["risk_score_0_100"] == 0.0
     assert clean["tone_health_0_100"] == 100.0
 
-    risky = audit_text("Per my last email, we demand a response ASAP.\nWe agree to partner, but we reject the terms.")
+    risky = audit_text(
+        "Per my last email, we demand a response ASAP.\nWe agree to partner, but we reject the terms."
+    )
     assert risky["tone"]["passive_aggression_hits"] >= 1
     assert risky["tone"]["escalation_hits"] >= 1
     assert risky["stance"]["dissonance_detected"] is True

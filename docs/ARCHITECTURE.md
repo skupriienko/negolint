@@ -1,85 +1,114 @@
-# Architecture: negolint
+# negolint — Architecture
 
-## Dual-Plane Pipeline
+`negolint` (`v1.0.2`, legacy alias `comm-nego-linter`) is a zero-dependency Python `>=3.10` rhetorical and negotiation linter with a Pure Safe Rust core (`comm_nego_core`, `#![forbid(unsafe_code)]`). It checks negotiation preparation briefs for weak **BATNA** framing, flags passive-aggressive or hedging **rhetorical tone drift**, computes **Giles Communication Accommodation Theory (CAT)** convergence scores, detects **stance dissonance**, and compiles **Ethos/Pathos/Logos** brief structures locally with zero external API calls.
+
+## System Topology & Dataflow
+
 ```text
-[CLI / MCP (2026-07-28) / API] -> [Text Normalization] -> [Pure Safe Rust Core (comm_nego_core) | Python Parity] -> [Lint / CAT / Dissonance Report]
-```
-- **`engine.py` & `rust_core/`**: Negotiation prep linter, rhetorical tone detector, Giles CAT convergence scorer, stance dissonance detector, Ethos/Pathos/Logos brief compiler.
-- **Transport**: Zero-dependency CLI (`negolint`, alias `comm-nego-linter`) and Stdio JSON-RPC 2.0 MCP (`negolint-mcp`).
-
-## AIAG-VDA FMEA (Top Failure Modes)
-| Failure Mode | Impact | S | O | D | RPN | Mitigation |
-| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| Code-switched or non-English draft | Low-accuracy lexical score | 5 | 4 | 3 | 60 | Explicit scope disclaimer in README |
-| Empty draft input | Division by zero in ratios | 6 | 2 | 2 | 24 | Guard empty-token inputs |
-| Rust core unavailable | Slower batch linting | 3 | 4 | 2 | 24 | Automatic pure-Python fallback parity |
-## Detailed Architecture: `negolint`
-
-### Dual-Plane Execution Pipeline
-```text
-+-------------------------------------------------------------------+
-|  Caller Layer: CLI (`negolint`) | Python API | MCP (`negolint-mcp`)   |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Plane 1: Input Validation & Schema Normalization                 |
-|  - Strict typed contracts, empty-input guards, range bounds       |
-|  - Zero-egress local execution (no external network telemetry)    |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Plane 2: Deterministic Core Engine                               |
-|  - Reproducible pure-Python stdlib (and Safe Rust where present)  |
-|  - Identical output for identical input across OS/Python versions |
-+-------------------------------------------------------------------+
-                               |
-                               v
-+-------------------------------------------------------------------+
-|  Output Layer: Typed Report | JSON | Non-Zero CI Exit Codes       |
-+-------------------------------------------------------------------+
++-------------------------------------------------------------------------+
+|              Caller: Executive / Sales / Legal Ops / AI Agent           |
+|  `negolint` (`comm-nego-linter`) | `negolint-mcp` (MCP 2026-07-28)      |
++------------------------------------+------------------------------------+
+                                     |
+                                     v
++-------------------------------------------------------------------------+
+|                       src/negolint/engine.py                            |
+|   - lint_rhetorical_tone(text)                                          |
+|   - Negotiation prep / BATNA linter                                     |
+|   - Giles CAT convergence scorer                                        |
+|   - Stance dissonance detector                                          |
+|   - Ethos / Pathos / Logos brief compiler                               |
++------------------------------------+------------------------------------+
+                                     |
+        +----------------------------+----------------------------+
+        |                                                         |
+        v                                                         v
++----------------------------------+   +----------------------------------+
+|  src/negolint/rust_core/         |   |  Pure-Python Fallback            |
+|  `comm_nego_core`                |   |  Exact parity when Rust binary   |
+|  #![forbid(unsafe_code)] worker  |   |  is not compiled                 |
++----------------------------------+   +----------------------------------+
+        |                                                         |
+        +----------------------------+----------------------------+
+                                     |
+                                     v
+             +-----------------------------------------------+
+             |  Deterministic Local JSON Output (0 Egress)   |
+             |  cli.py (`negolint`) & mcp_server.py          |
+             +-----------------------------------------------+
 ```
 
-### Module Boundaries & Parity Invariants
-- **Input Plane:** Parses CLI flags, JSON/YAML payloads, or MCP tool calls into validated domain models before computation.
-- **Engine Plane:** Performs pure, side-effect-free calculations with explicit boundary guards and deterministic ordering.
-- **Transport Plane:** Exposes identical semantics across Python API, CLI subcommands, and Stdio JSON-RPC 2.0 MCP tools.
-- **Zero-Egress Guarantee:** No outbound network calls, cloud uploads, or telemetry beacons during validation or analysis.
-- **Fallback Parity:** Where an optional Pure Safe Rust accelerator exists, the pure-Python path maintains exact contract parity.
+## Module Breakdown
 
-### Operational Flow
-1. Receive structured input via CLI, Python SDK, or MCP JSON-RPC `tools/call`.
-2. Normalize fields, validate preconditions, and reject malformed payloads early.
-3. Execute deterministic analysis or gate evaluation.
-4. Emit structured JSON or typed dataclasses with reproducible diagnostics.
-5. Return exit code `0` on clean pass or non-zero on gate violation / invalid input.
+### 1. `src/negolint/engine.py` — Five Communication & Negotiation Analyzers
+- **Rhetorical Tone Linter (`lint_rhetorical_tone`)**: Flags passive-aggressive phrases (e.g., `"Per my last email, we need this ASAP."`), hedging language, and urgency drift before high-stakes messages are sent.
+- **Negotiation Prep / BATNA Linter**: Checks preparation briefs for missing Best Alternative to a Negotiated Agreement (BATNA) framing and asymmetric concessions.
+- **Giles CAT Convergence Scorer**: Measures lexical communication accommodation (convergence vs divergence) across multi-party transcripts.
+- **Stance Dissonance Detector**: Flags contradictory commitments or stance flips across proposal sections or email threads.
+- **Ethos / Pathos / Logos Brief Compiler**: Structures persuasive proposals into balanced rhetorical components.
 
-### Benchmarks & Performance Envelope
-| Operation Class | Runtime Target | Memory Profile | Determinism |
+### 2. `src/negolint/rust_core/` & `rust/` — Pure Safe Rust Core
+- `comm_nego_core` compiles with `#![forbid(unsafe_code)]` and zero unsafe blocks.
+- Falls back automatically to exact-parity pure Python when the compiled Rust binary is absent.
+
+### 3. `src/negolint/cli.py` and `src/negolint/mcp_server.py`
+- **`cli.py`**: Registered under both `negolint` and legacy alias `comm-nego-linter`, including `negolint benchmark`.
+- **`mcp_server.py`**: Zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`), also aliased as `comm-nego-linter-mcp`.
+
+## Design Invariants
+
+- **Zero External API Calls:** Confidential proposals, executive memos, and negotiation briefs never leave the local machine.
+- **Deterministic Parity:** Pure Safe Rust worker and pure-Python fallback emit identical tone/CAT/dissonance findings.
+- **Zero Runtime Dependencies:** Runs cleanly on stock Python `>=3.10` (`dependencies = []`) without Ollama, PyTorch, or cloud NLP APIs.
+- **Dual-Licensed Open Core:** Apache-2.0 for open-source and Community Seed (`<200` employees, `<$10M` revenue).
+
+## Verification & Quality Gates
+
+- `pytest -W error` (configured in `pyproject.toml`, Hypothesis property tests).
+- `ruff check src tests` (line-length 100, Python 3.10 target).
+- `mypy src/negolint`.
+- `cargo build --manifest-path rust/Cargo.toml --release`.
+
+## Failure Modes & Effects Analysis (AIAG-VDA FMEA)
+
+| ID | Failure Mode | Potential Effect | Severity (1-10) | Mitigation |
+| :--- | :--- | :--- | :---: | :--- |
+| **FM-01** | Passive-aggressive phrasing sent | Relationship damage / stalled deal | 7 | `lint_rhetorical_tone()` flags phrases pre-send |
+| **FM-02** | Missing BATNA / asymmetric concession | Weak leverage in negotiation | 8 | Negotiation prep linter checks framing completeness |
+| **FM-03** | Contradictory stance across thread | Credibility loss / dispute | 8 | Stance dissonance detector flags conflicting claims |
+| **FM-04** | Draft uploaded to cloud grammar SaaS | Confidential deal leak | 10 | 100% local zero-egress execution |
+| **FM-05** | Used as binding legal contract review | Uncaught legal liability | 10 | Explicit non-goal in `When NOT to Use` |
+| **FM-06** | Non-English / code-switched transcript | Noisy CAT convergence score | 6 | Explicit non-goal in `When NOT to Use` |
+| **FM-07** | Rust binary absent in container | Runtime failure | 4 | Exact-parity pure-Python fallback |
+
+## Operational Boundaries
+
+- **Best Fit:** Pre-send checks on English negotiation briefs, executive proposals, and AI-drafted outreach inside local CI or MCP workflows.
+- **Not a Replacement For:** Legal contract review/compliance sign-off, binding redlining, or ground-truth sentiment analysis on non-English or heavily code-switched transcripts.
+
+## Python Package Entrypoints
+
+- `negolint = "negolint.cli:main"` — Primary CLI entrypoint.
+- `negolint-mcp = "negolint.mcp_server:main"` — Primary stdio MCP server.
+- `comm-nego-linter = "negolint.cli:main"` — Legacy CLI alias.
+- `comm-nego-linter-mcp = "negolint.mcp_server:main"` — Legacy MCP alias.
+
+## Ethos / Pathos / Logos Compilation Structure
+
+| Pillar | Rhetorical Function | Required Brief Element | Common Failure Mode |
 | :--- | :--- | :--- | :--- |
-| Single-payload validation | `< 5 ms` (local stdlib) | O(n) bounded | 100% deterministic |
-| Batch directory/list scan | Linear in input size | Streaming / bounded | Order-invariant |
-| MCP stdio round-trip | `< 10 ms` overhead | Stateless per call | Exact JSON-RPC 2.0 |
+| **Ethos** | Credibility & authority | Relevant track record, verified scope, objective constraints | Unsupported claims or defensive tone |
+| **Pathos** | Stakeholder impact | Shared goals, concrete pain removed, empathy for counterparty | Passive-aggressive urgency (`ASAP`) |
+| **Logos** | Evidence & logic | Quantified trade-offs, options, explicit BATNA boundaries | Contradictory stance or vague asks |
 
-### AIAG-VDA FMEA (Failure Modes & Effects Analysis)
-| # | Failure Mode | Effect | S | O | D | RPN | Mitigation |
-| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
-| 1 | Empty or missing input payload | Crash or misleading pass | 6 | 3 | 2 | 36 | Explicit precondition guard with typed error |
-| 2 | Out-of-range numeric parameter | Skewed score / NaN | 7 | 3 | 3 | 63 | Validate bounds before normalization/division |
-| 3 | Non-UTF-8 or malformed JSON/text | Unhandled decode exception | 5 | 3 | 2 | 30 | Strict UTF-8 / JSON parse boundary with clean message |
-| 4 | Unbounded graph/tree traversal | High latency or recursion limit | 7 | 2 | 2 | 28 | Visited-set tracking and explicit depth caps |
-| 5 | Optional Rust binary unavailable | Degraded throughput | 3 | 4 | 2 | 24 | Seamless exact-parity pure-Python fallback |
-| 6 | MCP response exceeds character cap | Truncated agent context | 5 | 3 | 2 | 30 | Bounded summary serialization |
+## Giles Communication Accommodation Theory (CAT) Signals
 
-### Verification Checklist
-- [x] Zero external Python runtime dependencies (where applicable)
-- [x] Deterministic output across repeated invocations
-- [x] Documented `When NOT to Use` boundaries in `README.md`
-- [x] Stdio MCP / CLI / API contract alignment
+- **Convergence:** Aligning vocabulary, register, and pacing with the counterparty to build rapport and collaborative momentum.
+- **Divergence:** Shifting into abrupt, overly formal, or adversarial phrasing (e.g., `"Per my last email"`) that widens psychological distance.
+- **Stance Dissonance:** Holding incompatible positions across sections of the same proposal (e.g., promising strict deadlines while disclaiming delivery commitment).
 
-### Security & Privacy Posture
-- All processing happens strictly in-memory or on explicitly requested local paths.
-- No credentials, API keys, or external endpoints are required for core execution.
-- Safe defaults fail closed on invalid schema inputs rather than silently coercing.
-- Suitable for air-gapped CI/CD runners and local developer workstations.
+## Related Documentation
+
+- [README.md](../README.md) — Overview, Quickstart, CLI, SDK, and MCP configuration
+- [COMPETITIVE_RESEARCH.md](COMPETITIVE_RESEARCH.md) — Ecosystem research, competitor profiles, and primary citations
+- [LICENSE](../LICENSE) — Apache-2.0 license terms

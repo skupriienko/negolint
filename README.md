@@ -4,7 +4,7 @@
 
 Catch weak BATNA framing, rhetorical tone drift, and stance dissonance in high-stakes proposals before you hit send — zero-dependency Python with a Pure Safe Rust core.
 
-## Why It Exists
+## The Problem Weak BATNA, Tone Drift & Stance Dissonance
 
 High-stakes negotiations and executive proposals fail quietly when drafts leak hedging language, asymmetric concessions, passive-aggressive phrasing, or contradictory commitments across threads. `negolint` lints preparation briefs, scores conversational convergence, and compiles Ethos/Pathos/Logos structures locally with zero external API calls.
 
@@ -18,6 +18,8 @@ cargo build --manifest-path rust/Cargo.toml --release
 ```
 
 ## Quickstart
+
+Deterministic `negolint` workflows and examples for **Quickstart** are documented below.
 
 ### CLI
 
@@ -56,6 +58,16 @@ See [examples/quickstart.py](examples/quickstart.py) for a full runnable example
 
 - **`engine.py` & `rust_core/` (`comm_nego_core`)**: Negotiation prep linter, rhetorical tone detector, Giles Communication Accommodation Theory (CAT) convergence scorer, stance dissonance detector, and Ethos/Pathos/Logos brief compiler. Runs in Pure Safe Rust (`#![forbid(unsafe_code)]`) with exact pure-Python fallback parity.
 - **`cli.py` & `mcp_server.py`**: Deterministic CLI and stdio JSON-RPC 2.0 MCP server (`2026-07-28`) with zero external network calls.
+
+## Competitive Comparison Matrix
+
+| Capability | `negolint` | Grammarly / Cloud AI | Manual Review |
+| :--- | :--- | :--- | :--- |
+| BATNA / concession brief linting | Yes (Pure Safe Rust) | Generic tone | Time-consuming |
+| Giles CAT convergence scoring | Yes | No | No |
+| Zero-egress local execution | Yes (`negolint-mcp`) | Cloud upload | N/A |
+
+See [docs/COMPETITIVE_RESEARCH.md](docs/COMPETITIVE_RESEARCH.md) and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## When NOT to Use
 
